@@ -1,6 +1,4 @@
 'use client'
-import Image from "next/image";
-import styles from "./page.module.css";
 import {generate_variants} from "@/core/wordsVariantsGenerator";
 import words from "@/assets/words.json"
 import {useState} from "react";
@@ -18,8 +16,9 @@ export default function Home() {
     return (
         <>
             {/*{JSON.stringify(word)}*/}
-            <h2>Какое ударение?</h2>
-            <p>Кооректно: <x className="text-success">{correctCount}</x>    |   Неправильно: <x className="text-danger">{incorrectCount}</x></p>
+            <h2 className="mb-1">Какое ударение?</h2>
+            <p className="mb-5">Текущий размер базы слов: <small className="text-primary">{words.length}</small></p>
+            <p>Правильно: <x className="text-success">{correctCount}</x>    |   Неправильно: <x className="text-danger">{incorrectCount}</x></p>
             <p></p>
             <br/>
             <u><h3>{word.word}</h3></u>
