@@ -18,16 +18,16 @@ export default function Home() {
             {/*{JSON.stringify(word)}*/}
             <h2 className="mb-1">Какое ударение?</h2>
             <p className="mb-5">Текущий размер базы слов: <small className="text-primary">{words.length}</small></p>
-            <p>Правильно: <x className="text-success">{correctCount}</x>    |   Неправильно: <x className="text-danger">{incorrectCount}</x></p>
+            <p>Правильно: <x className="text-success">{correctCount}</x> | Неправильно: <x
+                className="text-danger">{incorrectCount}</x></p>
             <p></p>
             <br/>
-            <u><h3>{word.word}</h3></u>
+            <u><h3>{word.word.replace("ё","е")}</h3></u>
             <br/>
-            {generate_variants(word.word).map((elem) => {
+            {generate_variants(word.word, word.correct).map((elem) => {
 
                 const correct = () => {
                     // alert("Да")
-
 
 
                     const randomIndex = Math.floor(Math.random() * words.length);
@@ -46,7 +46,8 @@ export default function Home() {
 
                 // const [currentClass, setCurrentClass] = useState("btn-outline-secondary")
 
-                return <ButtonClassChanger default_class="btn-outline-secondary" key={elem} onClick={onClick}>{elem}</ButtonClassChanger>
+                return <ButtonClassChanger default_class="btn-outline-secondary" key={elem}
+                                           onClick={onClick}>{elem}</ButtonClassChanger>
             })}
             {}
         </>
