@@ -6,7 +6,6 @@ export const generate_variants = (elem) => {
 
     const matches = findLettersIndex(elem, "ауоиэыёе")
     matches.forEach((match) => {
-        // console.log(match)
 
         // Если Ё ударная -> она остается. Если не ударная, то будет е
         let generatedVariant = capitalizeLetterByIndex(elem, match)
