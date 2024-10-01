@@ -11,7 +11,7 @@ export function capitalizeLetterByIndex(word, index) {
 export function findLettersIndex( text="", letters=""){
     const result = []
     text.split('').forEach((char, index) => {
-        console.log(char)
+        // console.log(char)
         // console.log(arr.includes(char))
         if (letters.includes(char)) result.push(index)
     })

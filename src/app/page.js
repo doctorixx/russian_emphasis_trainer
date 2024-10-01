@@ -4,12 +4,13 @@ import styles from "./page.module.css";
 import {generate_variants} from "@/core/wordsVariantsGenerator";
 import words from "@/assets/words.json"
 import {useState} from "react";
+import {ButtonClassChanger} from "@/components/ButtonClassChanger.jsx";
 
 export default function Home() {
 
 
     const [word, setWord] = useState(words[0])
-    console.log(generate_variants(word.word))
+    // console.log(generate_variants(word.word))
 
     const [correctCount, setCorrectCount] = useState(0)
     const [incorrectCount, setIncorrectCount] = useState(0)
@@ -17,10 +18,11 @@ export default function Home() {
     return (
         <>
             {/*{JSON.stringify(word)}*/}
-            <p>Кооректно: {correctCount}</p>
-            <p>Неправильно: {incorrectCount}</p>
+            <h2>Какое ударение?</h2>
+            <p>Кооректно: <x className="text-success">{correctCount}</x>    |   Неправильно: <x className="text-danger">{incorrectCount}</x></p>
+            <p></p>
             <br/>
-            <h3>{word.word}</h3>
+            <u><h3>{word.word}</h3></u>
             <br/>
             {generate_variants(word.word).map((elem) => {
 
@@ -35,15 +37,17 @@ export default function Home() {
 
 
                 }
-                const incorrect = () => {
+                const incorrect = (setCurrentClass) => {
                     // alert("Нет")
                     setIncorrectCount(incorrectCount + 1)
+                    setCurrentClass("btn-danger")
                 }
 
                 const onClick = elem === word.correct ? correct : incorrect
 
+                // const [currentClass, setCurrentClass] = useState("btn-outline-secondary")
 
-                return <button key={elem} onClick={onClick}>{elem}</button>
+                return <ButtonClassChanger default_class="btn-outline-secondary" key={elem} onClick={onClick}>{elem}</ButtonClassChanger>
             })}
             {}
         </>

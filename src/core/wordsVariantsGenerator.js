@@ -7,7 +7,7 @@ export const generate_variants = (elem) => {
 
     const matches = findLettersIndex(elem, "ауоиэыёе")
     matches.forEach((match) => {
-        console.log(match)
+        // console.log(match)
         result.push(capitalizeLetterByIndex(elem, match))
     })
 
