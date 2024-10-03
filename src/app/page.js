@@ -20,7 +20,6 @@ export default function Home() {
     useEffect(() => {
         const newWords = shuffleArray(originalWords);
         setWords(newWords)
-        setWord(newWords[0])
     }, []);
 
     useEffect(() => {
@@ -46,7 +45,8 @@ export default function Home() {
 
 
                         const randomIndex = Math.floor(Math.random() * words.length);
-                        setWord(words[randomIndex])
+                        // setWord(words[randomIndex])
+                        setIndex(index + 1)
                         setCorrectCount(correctCount + 1)
 
 
