@@ -5,6 +5,8 @@ import {useEffect, useState} from "react";
 import {ButtonClassChanger} from "@/components/ButtonClassChanger.jsx";
 import {OnlyClientRender} from "@/components/OnlyClientRender.jsx";
 import {shuffleArray} from "@/helpers/arrays.js";
+import {useRouter} from "next/navigation";
+import {SESSION_LEN} from "@/consts/static.js";
 
 export default function Home() {
 
@@ -13,9 +15,11 @@ export default function Home() {
     const [index, setIndex] = useState(0)
     // console.log(generate_variants(word.word))
 
+    const {push} = useRouter();
 
     const [correctCount, setCorrectCount] = useState(0)
     const [incorrectCount, setIncorrectCount] = useState(0)
+    const [wordWrongAnswered, setWordWrongAnswered] = useState(false)
 
     useEffect(() => {
         const newWords = shuffleArray(originalWords);
@@ -26,13 +30,25 @@ export default function Home() {
         setWord(words[index % words.length])
     }, [index, words]);
 
+
+    const onClickCallback = () => {
+        if (index >= SESSION_LEN - 1) {
+
+            const finalCorrectScore = (wordWrongAnswered ? correctCount : correctCount + 1)
+
+            push(`/result/${finalCorrectScore}`)
+            return true
+        }
+    }
+
     return (
         <>
             {/*{JSON.stringify(word)}*/}
             <h2 className="mb-1">Какое ударение?</h2>
             <p className="mb-5">Текущий размер базы слов: <small className="text-primary">{words.length}</small></p>
-            <p>Правильно: <x className="text-success">{correctCount}</x> | Неправильно: <x
-                className="text-danger">{incorrectCount}</x></p>
+            {/*<p>Правильно: <x className="text-success">{correctCount}</x> | Неправильно: <x*/}
+            {/*    className="text-danger">{incorrectCount}</x></p>*/}
+            <h5>Слово <x className="text-primary">{index + 1}</x>/{SESSION_LEN}</h5>
             <p></p>
             <br/>
             <OnlyClientRender>
@@ -46,14 +62,25 @@ export default function Home() {
 
                         const randomIndex = Math.floor(Math.random() * words.length);
                         // setWord(words[randomIndex])
+
+                        if (!wordWrongAnswered) {
+                            setCorrectCount(correctCount + 1)
+                        }
+
+                        setWordWrongAnswered(false)
+
+                        if (onClickCallback()) return
+
                         setIndex(index + 1)
-                        setCorrectCount(correctCount + 1)
-
-
                     }
                     const incorrect = (setCurrentClass) => {
                         // alert("Нет")
-                        setIncorrectCount(incorrectCount + 1)
+
+                        if (!wordWrongAnswered) {
+                            setIncorrectCount(incorrectCount + 1)
+                            setWordWrongAnswered(true)
+                        }
+
                         setCurrentClass("btn-danger")
                     }
 
