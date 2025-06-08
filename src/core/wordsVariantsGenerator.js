@@ -4,7 +4,7 @@ export const generate_variants = (elem) => {
     const result = []
 
 
-    const matches = findLettersIndex(elem, "ауоиэыёея")
+    const matches = findLettersIndex(elem, "ауоиэыёеяю")
     matches.forEach((match) => {
 
         // Если Ё ударная -> она остается. Если не ударная, то будет е
